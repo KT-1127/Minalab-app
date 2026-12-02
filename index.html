@@ -153,15 +153,6 @@
       padding: 48px 52px; margin-bottom: 24px;
       scroll-margin-top: 72px;
     }
-    /* 授業の流れ（5つの段階）：はばに合わせて折り返す */
-    .flow-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 24px 0; }
-    .flow-step {
-      background: linear-gradient(135deg, var(--blue-pale), #e0e8ff);
-      border: 1.5px solid #c7d5ff; border-radius: 14px;
-      padding: 10px 6px; font-size: 12.5px; font-weight: 700; color: var(--blue-dark); word-break: keep-all; overflow-wrap: anywhere;
-      text-align: center; line-height: 1.45; position: relative;
-    }
-    .flow-step small { display: block; font-size: 11px; font-weight: 400; opacity: .8; margin-top: 3px; }
     @media (max-width: 600px) {
       .sc { padding: 28px 22px; }
       .toc-card { padding: 28px 22px; }
@@ -498,7 +489,7 @@
       <li>
         <span class="toc-num">05</span>
         <div>
-          <a href="#data">⑤ 集まったデータで確認する</a>
+          <a href="#data">データ・グラフタブで確認する</a>
           <span class="toc-sub">記録一覧・レビュー集計＋AI分析・AIアドバイスログ</span>
         </div>
       </li>
@@ -536,12 +527,12 @@
       <div class="feat-card">
         <div class="feat-icon blue">📱</div>
         <div class="feat-title">ノーコードでアプリ作成</div>
-        <div class="feat-desc">部品をドラッグして置くだけ。中の文字・絵・ボタンはWordのようにマウスでつかんで好きな場所へ動かせます。</div>
+        <div class="feat-desc">パーツをクリックして追加するだけ。プログラミング知識がなくてもWEBアプリが完成します。</div>
       </div>
       <div class="feat-card">
         <div class="feat-icon teal">📊</div>
         <div class="feat-title">記録データ&グラフ</div>
-        <div class="feat-desc">アプリに入力された数値が、棒グラフ・折れ線グラフで自動表示されます。「よこ：記録した日／たて：入力した数」がいつも書いてあり、読み取りやすくしています。</div>
+        <div class="feat-desc">アプリに入力された数値が棒グラフ・折れ線・円グラフで自動表示されます。</div>
       </div>
       <div class="feat-card">
         <div class="feat-icon violet">🤖</div>
@@ -563,57 +554,19 @@
         <div class="feat-title">1つのURLで完結</div>
         <div class="feat-desc">生徒も先生もアプリ利用者も、同じURLにアクセスするだけ。インストール不要です。</div>
       </div>
-      <div class="feat-card">
-        <div class="feat-icon rose">🎯</div>
-        <div class="feat-title">伝わるラボのレイアウトを再現</div>
-        <div class="feat-desc">見出しの帯・大事なこと・箇条書き・図などの部品で、伝わるラボの改善後のレイアウトをそのまま組み立てられます。伝わるラボのルールで自分で見直す「セルフチェック」つき。</div>
-      </div>
-    </div>
-
-    <h3><span class="tag">DESIGN</span>「伝わるラボ」のあとで使う ― 改善後のレイアウトをアプリで再現する</h3>
-    <p>このアプリは、情報デザイン教材 <a href="https://kt-1127.github.io/Information-Design/" target="_blank" rel="noopener">伝わるラボ</a> で作った「改善後」のレイアウトを、<strong>自分のアプリでそのまま組み立てられる</strong>ように作っています。伝わるラボの13の工夫が、エディターの部品や設定に対応しています。</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>伝わるラボの工夫</th><th>アプリラボでの作り方</th></tr></thead>
-        <tbody>
-          <tr><td><strong>緊急色・警告マーク</strong></td><td>部品 <strong>「見出しの帯」</strong>。画面の一番上に、色の帯（ぬりつぶし／グラデーション）・マーク（警告・セール・カレンダーなど）・小さい文字・タイトル・バッジ（日付・レベル）を置きます。</td></tr>
-          <tr><td><strong>大事なことを先に</strong></td><td>部品 <strong>「大事なこと」</strong>。形は「左に線」（メール）・「色つきの箱」（サイト）・「特大の文字」（ポスター。絵を横にならべられます）。</td></tr>
-          <tr><td><strong>箇条書き・ゆとりを作る</strong></td><td>部品 <strong>「箇条書き」</strong>。「見出し＋内容」の行をくり返します。形は「表のように」（メール）・「カード」（サイト）・「タイル」（ポスター）。見出しにアイコンもつけられます。</td></tr>
-          <tr><td><strong>図で見せる</strong></td><td>部品 <strong>「図・地図」</strong>（伝わるラボの地図・パンの絵を使えます。URLの画像も可）と <strong>「流れ（図）」</strong>（時間や順番のタイムライン）。</td></tr>
-          <tr><td><strong>大きなボタン・英語をそえる</strong></td><td>ボタンは押しやすい大きさ（高さ52px以上）。ボタンの下に英語などの小さい説明、形は「角まる」「まるく（影つき）」。帯・大事なこと・箇条書きにも英語の欄があります。</td></tr>
-          <tr><td><strong>文字を大きく・色をはっきり・UDフォント・行間を広げる</strong></td><td>サイドバーの <strong>「アプリ全体の見た目」</strong>で、背景の色・UDフォント・行間・ゆとり（余白）を切りかえます。文字色を選ぶと、背景との読みやすさがその場で表示されます。</td></tr>
-          <tr><td><strong>やさしい日本語</strong></td><td>「③ 見直す」で、むずかしい言葉（「避難」「浸水」「持参」など）に色がつき、言いかえの例が出ます。漢字が読めない人の見え方も試せます。</td></tr>
-          <tr><td>（発信元）</td><td>部品 <strong>「発信元」</strong>。だれが出した情報かを、小さく中央または下の暗い帯で表示します。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>伝わるラボの活動</th><th>アプリラボでの使い方</th></tr></thead>
-        <tbody>
-          <tr><td><strong>お手本テンプレート</strong></td><td>「緊急メール」「お店のポスター」「学校のWebページ」は、伝わるラボの改善後（13の工夫を全部つけた状態）をアプリで再現した【お手本】です。ここから自分のテーマに作りかえられます。学校のWebページは、申し込みフォームの画面つきです。</td></tr>
-          <tr><td><strong>② 問題さがし</strong></td><td>運動・食事・睡眠のテンプレートは【改善前】で、伝わりにくいところが3つずつかくれています。「③ 見直す」で見つけて直します。</td></tr>
-          <tr><td><strong>4つのポイント・ユニバーサルデザイン</strong></td><td><strong>「③ 見直す（セルフチェック）」</strong>で、目立たせる・大事なことを先に・まとめる・そろえる・くり返す・文字の大きさと色・色だけにたよらない・やさしい日本語・迷わない（・入力→保存→グラフ）を1つずつ確かめます。<br>各ステップでは、関係する部品にスポットライトが当たり、伝わるラボの「改善前→改善後」と、お手本のアプリをとなりに出して比べられます。<b>判定するのは生徒自身</b>で、◎・○・△とメモを残します。コンピューターの気づきは「参考」として、開いたときだけ表示されます。</td></tr>
-          <tr><td><strong>⑤ 4人の視点</strong></td><td>見直しの各ステップで自動的に切りかわるほか、スマホの上の「見え方」からいつでも選べます。伝わるラボと同じフィルター（お年寄り＝ぼかし、色の見え方＝色のフィルター、急いでいる人＝上のほうしか読めない）と、漢字が読めない場合の見え方です。</td></tr>
-          <tr><td><strong>評価・改善</strong></td><td>レビューの初期項目は「10秒で目的がわかる」「見やすい」「使いやすい」。生徒のセルフチェック（◎○△とメモ）は、保存すると教師コンソールで見られ、AI分析にも使われます。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout info">
-      <div class="callout-ico">ℹ️</div>
-      <div class="callout-body">
-        <div class="callout-title">チェックと見え方は「ヒント」です</div>
-        <p>セルフチェックが全部◎でも、実際に伝わるとは限りません。見え方の表示も一つの例で、同じ立場でも人によってちがいます。最後は、実際に使う人に見てもらい、レビューで確かめるよう指導してください。</p>
-      </div>
     </div>
 
     <h3><span class="tag">FLOW</span>授業の流れとシステムの対応関係</h3>
-    <div class="flow-steps">
-      <div class="flow-step">① つくる<small>部品を置いて、つかんで動かす</small></div>
-      <div class="flow-step">② ためす<small>使う人になって入力・保存</small></div>
-      <div class="flow-step">③ 見直す<small>伝わるラボのルールで自分で評価</small></div>
-      <div class="flow-step">④ 公開する<small>URL・QRを友だちに</small></div>
-      <div class="flow-step">⑤ 集まったデータ<small>記録・レビューで改善</small></div>
+    <div style="display:flex;align-items:center;flex-wrap:nowrap;gap:0;margin:24px 0;">
+      <div class="flow-pill" style="padding:8px 10px;font-size:11px;flex:1;text-align:center;">① 課題の設定<small>先生が説明</small></div>
+      <div class="flow-arr" style="flex-shrink:0;width:16px;"></div>
+      <div class="flow-pill" style="padding:8px 10px;font-size:11px;flex:1;text-align:center;">② アプリ設計<small>エディターで作成</small></div>
+      <div class="flow-arr" style="flex-shrink:0;width:16px;"></div>
+      <div class="flow-pill" style="padding:8px 10px;font-size:11px;flex:1;text-align:center;">③ データ収集<small>アプリを友達が使う</small></div>
+      <div class="flow-arr" style="flex-shrink:0;width:16px;"></div>
+      <div class="flow-pill" style="padding:8px 10px;font-size:11px;flex:1;text-align:center;">④ 考察・発表<small>グラフ・データで振り返る</small></div>
+      <div class="flow-arr" style="flex-shrink:0;width:16px;"></div>
+      <div class="flow-pill" style="padding:8px 10px;font-size:11px;flex:1;text-align:center;">⑤ 先生確認<small>データ・グラフタブ</small></div>
     </div>
   </div>
 
@@ -672,17 +625,17 @@
           </tr>
           <tr>
             <td><span class="cell-tag">B列</span></td>
-            <td>生徒の名前</td><td>田中太郎</td>
-            <td>エディターの表示名になります</td>
-          </tr>
-          <tr>
-            <td><span class="cell-tag">C列</span></td>
             <td>パスワード</td><td>pass01, pass02…</td>
             <td>生徒に配布する文字列</td>
           </tr>
           <tr>
+            <td><span class="cell-tag">C列</span></td>
+            <td>生徒の名前</td><td>田中太郎</td>
+            <td>エディターの表示名になります</td>
+          </tr>
+          <tr>
             <td><span class="cell-tag">D〜</span></td>
-            <td>アプリ定義JSON（アプリ全体の見た目を含む）・公開URL</td><td>（自動で埋まります）</td>
+            <td>アプリ定義JSON・公開URL</td><td>（自動で埋まります）</td>
             <td>触らないでください</td>
           </tr>
         </tbody>
@@ -818,26 +771,7 @@
       </div>
     </div>
 
-    <p>生徒がパスワードでログインすると、<strong>みんなのアプリラボ エディター</strong>が開きます。上の帯の <b>① つくる → ② ためす → ③ 見直す → ④ 公開する → ⑤ 集まったデータ</b> の順に進めます。</p>
-
-    <h3><span class="tag">HOW</span>操作のしかた（説明しなくてもさわれるように）</h3>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>やりたいこと</th><th>操作</th></tr></thead>
-        <tbody>
-          <tr><td><strong>部品を置く</strong></td><td>左の「部品」から、見たままの見本をスマホの好きな場所へ<b>ドラッグ</b>。<b>クリック</b>だけでも、選んでいる部品のすぐ下に入ります（見出しの帯は一番上）。</td></tr>
-          <tr><td><strong>文字・絵・ボタンを動かす</strong><br><small>（Wordのように）</small></td><td>スマホの中の文字・バッジ・マーク・絵・ボタンを、<b>マウスでつかんでそのまま好きな場所へ</b>ドラッグします。くわしくは下の「自由レイアウト」。</td></tr>
-          <tr><td><strong>文字を直す</strong></td><td>スマホの文字を<b>ダブルクリック</b>すると、その場で直せます（Enterで決定、Escでやめる）。1回クリックは「えらぶ」だけです。</td></tr>
-          <tr><td><strong>部品ごとのならべかえ・複製・削除</strong></td><td>帯の地の部分など、文字のない所をつかむと部品ごとならべかえられます。選んだ部品の上に出る道具（↑ ↓ 複製 削除）、Deleteキー、Ctrl+D（複製）、Alt+↑↓ も使えます。</td></tr>
-          <tr><td><strong>色・形・つながりを変える</strong></td><td>部品をクリックすると、右のパネルで変えられます。ボタンの移動先は画面の名前を選ぶだけ。「新しい画面を作ってつなぐ」もあります。</td></tr>
-          <tr><td><strong>まちがえたとき</strong></td><td>右上の<b>「戻る」</b>ボタン（Ctrl+Z）で元に戻せます。<b>「進む」</b>（Ctrl+Y）で戻したのをやり直せます。操作のたびに通知は出ません。</td></tr>
-          <tr><td><strong>スマホを大きく見る</strong></td><td>スマホは作業エリアの横はばいっぱいに大きく表示され、下の部分はWordのページのようにスクロールして見ます。スマホの上の「−」「＋」で大きさを変え、「ぴったり」で元にもどります。オレンジの点線より上が、<b>開いてすぐ見える所</b>です（伝わるラボ「大事なことを先に」）。</td></tr>
-          <tr><td><strong>パネルのはばを変える</strong></td><td>左の部品パネル・右の設定パネルとスマホの間にある白いつまみをドラッグすると、はばが変わります（ダブルクリックで元のはば）。</td></tr>
-          <tr><td><strong>画面をふやす・ならべかえる</strong></td><td>スマホの左の画面の一覧で「＋ 画面を追加」。ドラッグでならべかえ、名前はダブルクリックで変更。部品を一覧の画面にドロップすると、その画面へ移せます。</td></tr>
-          <tr><td><strong>全体の見た目</strong></td><td>左の「全体の見た目」で、背景の色・UDフォント・行間・ゆとりを全部の画面にまとめて変えられます。</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <p>生徒がパスワードでログインすると、<strong>みんなのアプリラボ エディター</strong>が開きます。左のサイドバーでパーツを選んで追加し、中央のスマホプレビューでリアルタイムに確認しながらアプリを組み立てます。</p>
 
     <div class="mock">
       <div class="mock-body">
@@ -851,31 +785,6 @@
       </div>
     </div>
 
-    <h3><span class="tag violet">FREE</span>自由レイアウト ― Wordのように、つかんで動かす</h3>
-    <p>テンプレートや部品の中の<strong>文字・バッジ・マーク・絵・ボタン</strong>は、マウスでつかむと、そのまま好きな場所へ動かせます。つかんだ瞬間に、となり合った帯・大事なこと・箇条書き・図・ボタンなどが<strong>1枚の紙（自由レイアウト）</strong>にまとまるので、帯のバッジを下の文のところへ持っていくこともできます。見た目は変わりません。</p>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>やりたいこと</th><th>操作</th></tr></thead>
-        <tbody>
-          <tr><td><strong>動かす</strong></td><td>つかんでドラッグ。枠の中央や、ほかの文字・絵のはしにそろうと<b>ピンクの線</b>が出ます（伝わるラボ「そろえる」）。Altを押しながらだと、そろえずに動きます。動かしたものは一番前に来ます。</td></tr>
-          <tr><td><strong>大きさ・回転</strong></td><td>えらぶと四すみと辺に<b>つまみ</b>が出ます。四すみで大きさ（文字は文字ごと大きく、絵は形をくずさずに）、上の丸で回転。</td></tr>
-          <tr><td><strong>ふやす・けす</strong></td><td>Ctrl+C → Ctrl+V でふやす、Ctrl+D で複製、Deleteでけす。矢印キーで少しずつ動かせます（Shiftで大きく）。</td></tr>
-          <tr><td><strong>新しく置く</strong></td><td>右の設定の「置く」から、文字・コメント枠（吹き出しのしっぽつき）・四角・丸・マーク・アイコン・イラスト・画像（URL）・ボタン。</td></tr>
-          <tr><td><strong>色・形を変える</strong></td><td>右の設定で、文字の大きさ・色・太さ、枠の色・線・角のまるみ、前へ／後ろへ、枠の中でそろえる、などを変えられます。</td></tr>
-          <tr><td><strong>枠の高さ</strong></td><td>枠の下のつまみをドラッグ。右の設定の「高さを中身に合わせる」でも。</td></tr>
-          <tr><td><strong>ボタン</strong></td><td>自由レイアウトの中のボタンも、押すと画面が切りかわる・メッセージ・URLを開く、がそのまま動きます（右の設定で変えられます）。「記録を保存する」ボタンは、入力欄とのつながりがあるので、自由レイアウトには入らず、部品ごとのならべかえになります。</td></tr>
-          <tr><td><strong>元にもどす</strong></td><td>まとめた直後なら「戻る」（Ctrl+Z）で元の部品にもどせます。</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="callout info">
-      <div class="callout-ico">ℹ️</div>
-      <div class="callout-body">
-        <div class="callout-title">自由レイアウトは、ポスターのように拡大・縮小します</div>
-        <p>公開したアプリでは、自由レイアウトの枠が画面のはばに合わせて全体ごと拡大・縮小します（画像と同じ動き方）。どのスマホでも配置はくずれませんが、はばの広いスマホでは、まわりの部品の文字より少し大きく見えます。</p>
-      </div>
-    </div>
-
     <h3><span class="tag">PARTS</span>追加できるパーツ一覧</h3>
     <div class="parts-grid">
       <div class="part-item"><div class="pi">🔤</div>見出し</div>
@@ -885,14 +794,6 @@
       <div class="part-item"><div class="pi">⌨️</div>入力フォーム</div>
       <div class="part-item"><div class="pi">📊</div>グラフ表示</div>
       <div class="part-item"><div class="pi">📋</div>メモ一覧</div>
-      <div class="part-item"><div class="pi">➖</div>区切り</div>
-      <div class="part-item"><div class="pi">🚩</div>見出しの帯</div>
-      <div class="part-item"><div class="pi">❗</div>大事なこと</div>
-      <div class="part-item"><div class="pi">📑</div>箇条書き</div>
-      <div class="part-item"><div class="pi">⏱️</div>流れ（図）</div>
-      <div class="part-item"><div class="pi">🗺️</div>図・地図</div>
-      <div class="part-item"><div class="pi">✒️</div>発信元</div>
-      <div class="part-item"><div class="pi">🧩</div>自由レイアウト</div>
       <div class="part-item ai"><div class="pi">🤖</div>AIアドバイス</div>
       <div class="part-item rv"><div class="pi">⭐</div>レビュー</div>
     </div>
@@ -901,21 +802,13 @@
       <table>
         <thead><tr><th>パーツ</th><th>できること</th><th>設定できる項目</th></tr></thead>
         <tbody>
-          <tr><td><strong>見出し</strong></td><td>画面タイトルや区切りの大きな文字</td><td>テキスト・文字色（読みやすさ表示つき）・サイズ・太字・下線・そろえ方</td></tr>
-          <tr><td><strong>テキスト</strong></td><td>説明文・メモ</td><td>テキスト・文字色（読みやすさ表示つき）・サイズ・太字・下線・そろえ方（やさしい日本語のヒントつき）</td></tr>
-          <tr><td><strong>ボタン</strong></td><td>画面移動・データ保存・URL を開く・メッセージ表示</td><td>ボタン文字・英語などの小さい説明・色・アイコン・形・アクションの種類</td></tr>
-          <tr><td><strong>画像カード</strong></td><td>画像を表示（カード／図として大きく）</td><td>見せ方・画像（URL または伝わるラボのサンプルの絵）・タイトル・説明文</td></tr>
-          <tr><td><strong>入力フォーム</strong></td><td>数値またはメモを入力する欄</td><td>名前（ラベル）・単位・ヒント文・役割（数値 or メモ）</td></tr>
-          <tr><td><strong>グラフ表示</strong></td><td>保存されたデータを棒・折れ線グラフで表示（よこ：記録した日／たて：入力した数）</td><td>どのデータのグラフか（色のボタン）・形（棒／折れ線）・タイトル</td></tr>
+          <tr><td><strong>見出し</strong></td><td>画面タイトルや区切りの大きな文字</td><td>テキスト・文字色・サイズ・太字・下線</td></tr>
+          <tr><td><strong>テキスト</strong></td><td>説明文・メモ</td><td>テキスト・文字色・サイズ・太字・下線</td></tr>
+          <tr><td><strong>ボタン</strong></td><td>画面移動・データ保存・URL を開く・メッセージ表示</td><td>ボタン文字・色・アクションの種類</td></tr>
+          <tr><td><strong>画像カード</strong></td><td>URL 指定で画像を表示</td><td>タイトル・説明文・画像URL</td></tr>
+          <tr><td><strong>入力フォーム</strong></td><td>数値またはメモを入力する欄</td><td>ヒント文・役割（数値 or メモ）</td></tr>
+          <tr><td><strong>グラフ表示</strong></td><td>保存されたデータを棒・折れ線・円グラフで表示</td><td>タイトル・種類・縦軸上限・対象フォーム</td></tr>
           <tr><td><strong>メモ一覧</strong></td><td>保存されたメモを日付順で一覧表示</td><td>一覧タイトル</td></tr>
-          <tr><td><strong>区切り</strong></td><td>関係するもののまとまりを分ける線・余白（まとめる）</td><td>線 or 余白だけ</td></tr>
-          <tr><td><strong>見出しの帯</strong></td><td>画面の一番上の目立つ色の帯（緊急色・警告マーク）</td><td>タイトル・上の小さい文字・英語・バッジ・色・形・マーク</td></tr>
-          <tr><td><strong>大事なこと</strong></td><td>いちばん大事なことを先に目立たせる</td><td>形（左に線／色つきの箱／特大の文字）・目立たせる文・説明・英語・色・横の絵</td></tr>
-          <tr><td><strong>箇条書き</strong></td><td>「見出し＋内容」をくり返して一目でわかるように</td><td>形（表のように／カード／タイル）・列の数・色・行（見出し・内容・英語・アイコン）</td></tr>
-          <tr><td><strong>流れ（図）</strong></td><td>時間や順番をタイムラインで見せる</td><td>図のタイトル・色・ステップ（時間・すること・ひとこと）</td></tr>
-          <tr><td><strong>図・地図</strong></td><td>地図や絵を画面の幅いっぱいに見せる</td><td>画像（伝わるラボの地図・パンの絵／URL）・説明</td></tr>
-          <tr><td><strong>発信元</strong></td><td>だれが出した情報か・連絡先</td><td>文・形（小さく中央／下の暗い帯）</td></tr>
-          <tr><td><strong>自由レイアウト</strong></td><td>文字・コメント枠・図形・マーク・絵・ボタンを好きな場所に置く（Wordのように）</td><td>中に置くもの・位置・大きさ・回転・色・枠の高さと背景（白紙／ポスター風から。ほかの部品をつかんで動かしても できます）</td></tr>
           <tr><td><strong>AIアドバイス</strong></td><td>生徒が入力した文章に AI が回答</td><td>見出し・ラベル・システムプロンプト</td></tr>
           <tr><td><strong>レビュー</strong></td><td>アプリへの評価を収集するボタン</td><td>タイトル・評価項目（複数設定可）</td></tr>
         </tbody>
@@ -930,21 +823,6 @@
       <table>
         <thead><tr><th>設定項目</th><th>内容</th><th>例</th></tr></thead>
         <tbody>
-          <tr>
-            <td><strong>何を記録する？ ⭐</strong></td>
-            <td>例（なわとびの回数・読んだページ・運動した時間・ねた時間・歩いた歩数・勉強した時間・食べた野菜・飲んだ水）をえらぶと、名前・単位・ヒント文がまとめて入ります</td>
-            <td>「なわとびの回数（回）」をクリック</td>
-          </tr>
-          <tr>
-            <td><strong>名前（ラベル）</strong></td>
-            <td>入力欄の上にいつも表示される名前。ヒント文は入力すると消えるので、何を入れる欄かはここに書きます</td>
-            <td>「運動した時間」「体重」</td>
-          </tr>
-          <tr>
-            <td><strong>単位</strong></td>
-            <td>数値の入力欄の右に表示されます</td>
-            <td>「分」「kg」「回」</td>
-          </tr>
           <tr>
             <td><strong>ヒント文（プレースホルダー）</strong></td>
             <td>入力欄に薄く表示されるガイドテキスト</td>
@@ -984,7 +862,7 @@
 
     <!-- グラフ表示詳細 -->
     <h3><span class="tag amber">PARTS</span>グラフ表示の設定</h3>
-    <p>グラフ表示パーツは、保存された数値データを自動でグラフにします。<strong>軸は決まっています</strong>（よこ＝記録した日、たて＝入力した数）。生徒が軸を設定する必要はなく、グラフの上にも「よこ：記録した日　たて：なわとびの回数（回）」のように書かれます。どの学力の生徒でも迷わないよう、設定は最小限にしています。</p>
+    <p>グラフ表示パーツは、保存された数値データを自動でグラフ化します。<strong>「グラフに使う入力フォーム」を必ず設定してください。</strong>設定しないとデータが表示されません。</p>
 
     <div class="table-wrap">
       <table>
@@ -996,25 +874,25 @@
           </tr>
           <tr>
             <td><strong>グラフの種類</strong></td>
-            <td>棒（1日ずつくらべる）・折れ線（ふえたか へったかを見る）の2つから選ぶ。前に円グラフにしていたものは棒で表示されます</td>
+            <td>棒グラフ・折れ線グラフ・円グラフから選ぶ</td>
           </tr>
           <tr>
-            <td><strong>グラフの見方</strong></td>
-            <td>右の設定に「よこ：記録した日（左が古い日）／たて：○○（単位）」が表示されます。たての目もりは、データに合わせて自動で決まります</td>
+            <td><strong>縦軸の最大値</strong></td>
+            <td>グラフのY軸上限（空欄でデータに合わせて自動）</td>
           </tr>
           <tr>
-            <td><strong>どのデータのグラフ？ ⭐</strong></td>
-            <td>数字の入力欄ごとに「データ①」のような色のボタンが出るので、えらぶだけ。記録セットや「このデータのグラフを置く」から作ると、最初からつながっています。</td>
+            <td><strong>グラフに使う入力フォーム ⭐</strong></td>
+            <td>このグラフに表示するデータの入力元フォームを選ぶ。アプリ内の全ページの数値フォームが選択肢に出ます。</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="callout info">
-      <div class="callout-ico">ℹ️</div>
+    <div class="callout warn">
+      <div class="callout-ico">⚠️</div>
       <div class="callout-body">
-        <div class="callout-title">データは色と番号でつながりが見えます</div>
-        <p>数字の入力欄には「データ①」のような番号と色が自動でつき、グラフにも同じ色がつきます。グラフの設定では、その色のボタン（データの名前）を選ぶだけです。保存ボタンは<strong>同じ画面の入力欄をまとめて保存</strong>するので、選ぶ必要はありません。</p>
+        <div class="callout-title">「グラフに使う入力フォーム」は必ず設定する</div>
+        <p>グラフパーツと入力フォームは自動でつながりません。プロパティパネルで<strong>どの入力フォームのデータを使うか</strong>を明示的に選ぶ必要があります。同様に、保存ボタンも「保存する入力フォーム」を指定します。</p>
       </div>
     </div>
 
@@ -1030,28 +908,41 @@
       </div>
     </div></div>
 
-    <h3><span class="tag rose">POINT</span>記録とグラフは「記録セット」から</h3>
-    <p>部品の「記録・グラフ」にある<strong>記録セット</strong>をクリックすると、<strong>入力欄 → 保存ボタン → グラフ</strong>が、つながった状態で入ります。あとは入力欄の名前と単位をダブルクリックで直すだけです。</p>
+    <h3><span class="tag rose">POINT</span>入力フォーム・ボタン・グラフの正しい紐づけ方</h3>
+    <p>データを正しく記録・表示するには、<strong>3つのパーツを同じ入力フォームで紐づける</strong>ことが重要です。</p>
+
     <div class="callout tip">
       <div class="callout-ico">✅</div>
       <div class="callout-body">
-        <div class="callout-title">「② ためす」でデータの流れを体験する</div>
+        <div class="callout-title">正しい設定の手順</div>
         <ol style="padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.9;">
-          <li>上の帯の「② ためす」を押すと、スマホが本物のアプリのように動きます。</li>
-          <li>入力欄に数字を書いて保存すると、右の<strong>表に1行ふえ</strong>、スマホの<strong>グラフに出ます</strong>（① 入力 → ② 保存 → ③ 表 → ④ グラフ が順に光ります）。</li>
-          <li>公開後は、友だちが入力したデータが同じように表にたまり、「⑤ 集まったデータ」で見られます。ためしのデータは保存されません。</li>
+          <li>「入力フォーム」パーツを追加し、役割を「<strong>数値入力</strong>」に設定する</li>
+          <li>「ボタン」パーツを追加し、アクションを「<strong>記録を保存する</strong>」に設定。その下の「<strong>保存する入力フォーム</strong>」で①の入力フォームを選ぶ</li>
+          <li>「グラフ表示」パーツを追加し、「<strong>グラフに使う入力フォーム</strong>」で①の入力フォームを選ぶ</li>
         </ol>
       </div>
     </div>
 
+    <div class="mock-sm"><div class="mock">
+      <div class="mock-body">
+        <img src="img/editor_link_diagram.png" alt="入力フォームとグラフの紐づけ"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div style="display:none;flex-direction:column;align-items:center;gap:8px;">
+          <div class="ph-icon">📷</div>
+          <div class="ph-label">入力フォーム・保存ボタン・グラフを同じフォームに紐づけた例</div>
+          <div class="ph-file">img/editor_link_diagram.png</div>
+        </div>
+      </div>
+    </div></div>
+
     <h3><span class="tag teal">SCREEN</span>画面の追加・並び替え</h3>
-    <p>スマホの左の画面の一覧で「＋ 画面を追加」を押すと、ほかの画面と同じ見出しと「ホームに戻る」ボタンがついた画面ができます。ドラッグで順番を変えられます。ボタンの「押したらどうなる？」で「画面を切りかえる」を選び、移動先の画面の名前を選びます。ボタンで切りかわった画面は、いつも<strong>いちばん上から</strong>表示されます（② ためす・公開したアプリとも）。</p>
+    <p>サイドバー上部の「＋ 新規画面」で画面を追加できます。▲▼ボタンで順番を並び替えることもできます。ボタンパーツの「タップ時のアクション → 画面を切り替える」で画面間の移動を設定します。</p>
 
     <div class="callout info">
       <div class="callout-ico">ℹ️</div>
       <div class="callout-body">
-        <div class="callout-title">「はじめの画面」</div>
-        <p>一覧で「はじめ」の印がついた画面が、公開アプリを開いたとき最初に出ます。ほかの画面を選んで、右のパネルの「この画面を『はじめの画面』にする」で変えられます。</p>
+        <div class="callout-title">「ホーム画面」は最初のページ</div>
+        <p>キー名が <code>home</code> の画面が公開アプリの最初のページになります。テンプレートを使うと自動的に設定されます。</p>
       </div>
     </div>
 
@@ -1060,9 +951,18 @@
       <table>
         <thead><tr><th>ボタン</th><th>何をするか</th></tr></thead>
         <tbody>
-          <tr><td><strong>💾 保存する</strong>（右上）</td><td>アプリをスプレッドシートに保存します（Ctrl+S）。保存していない変更があると「保存する」、保存すると「保存済み」になります。見直しの結果もいっしょに保存されます。</td></tr>
-          <tr><td><strong>④ 公開する</strong>（上の帯）</td><td>保存してから、友だちに送る<strong>URL</strong>と<strong>QRコード</strong>を表示します。「アプリを開く」で確認できます。直したあとにもう一度押すと、同じURLのアプリが新しくなります。</td></tr>
-          <tr><td><strong>別のタブで開く</strong>（② ためす の右パネル）</td><td>保存せずに、公開画面と同じ見た目で別のタブに開きます。</td></tr>
+          <tr>
+            <td><strong>💾 保存</strong></td>
+            <td>アプリの定義をスプレッドシートに保存します。公開はされません。</td>
+          </tr>
+          <tr>
+            <td><strong>▶ プレビュー</strong></td>
+            <td>現在の編集内容を別タブでプレビューします（保存せず確認）。</td>
+          </tr>
+          <tr>
+            <td><strong>🚀 保存して公開</strong></td>
+            <td>保存してから公開アプリのURLを別タブで開きます。友達が使える状態になります。</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -1071,7 +971,7 @@
       <div class="callout-ico">✅</div>
       <div class="callout-body">
         <div class="callout-title">テンプレートからスタートするのがおすすめ</div>
-        <p>最初に開いたときと、左の「テンプレート」から、ひな形を選べます（「戻る」で元に戻せます）。「緊急メール」「お店のポスター」「学校のWebページ」は伝わるラボの改善後を再現した【お手本】、「運動記録」「食事記録」「睡眠記録」は伝わりにくいところが3つずつかくれている【改善前】です。</p>
+        <p>右上の「テンプレート」ボタンから「運動記録」「食事記録」「睡眠記録」などのひな形を選んで始めると、基本的な構成が自動で入ります。そこからカスタマイズしましょう。</p>
       </div>
     </div>
 
@@ -1081,7 +981,7 @@
              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
         <div style="display:none;flex-direction:column;align-items:center;gap:8px;">
           <div class="ph-icon">📷</div>
-          <div class="ph-label">テンプレート選択モーダル（7種類）</div>
+          <div class="ph-label">テンプレート選択モーダル（4種類）</div>
           <div class="ph-file">img/editor_template.png</div>
         </div>
       </div>
@@ -1100,7 +1000,7 @@
       </div>
     </div>
 
-    <p>「④ 公開する」を押すと、同じURLで作ったアプリが誰でも使えるようになります。友達がアプリを使うと、そのデータはエディターの「⑤ 集まったデータ」で確認できます。</p>
+    <p>「保存して公開」を押すと、同じURLで作ったアプリが誰でも使えるようになります。友達がアプリを使うと、そのデータはエディターの「データ・グラフ」タブから確認できます。</p>
 
     <h3><span class="tag green">STEP 1</span>名前を入力してはじめる</h3>
     <p>アプリを開くと、最初に名前の入力画面が表示されます。入力した名前でデータが保存されます。毎回同じ名前を入力するよう生徒に伝えてください。</p>
@@ -1175,7 +1075,7 @@
     <div class="sc-header">
       <div class="sc-num">5</div>
       <div class="sc-title-wrap">
-        <h2>「⑤ 集まったデータ」で確認する</h2>
+        <h2>「データ・グラフ」タブで確認する</h2>
         <div class="sc-underline"></div>
       </div>
     </div>
@@ -1183,8 +1083,8 @@
     <div class="callout info">
       <div class="callout-ico">ℹ️</div>
       <div class="callout-body">
-        <div class="callout-title">「⑤ 集まったデータ」は生徒のエディター画面の上の帯にあります</div>
-        <p>生徒がパスワードでログインしてエディターを開き、上の帯の「<strong>⑤ 集まったデータ</strong>」を押すと確認できます。データの名前（色）や使った人でしぼりこめます。<br>データは3つのタブに分かれています。</p>
+        <div class="callout-title">「データ・グラフ」タブは生徒のエディター画面にあります</div>
+        <p>生徒がパスワードでログインしてエディターを開き、画面右上の「<strong>データ・グラフ</strong>」ボタンを押すと確認できます。<br>データは3つのタブに分かれています。</p>
       </div>
     </div>
 

@@ -7,13 +7,13 @@
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Noto Sans JP', sans-serif; background: #f0f4ff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; }
 
         .phone-wrap { width: 100%; max-width: 420px; min-height: 100vh; background: #fff; display: flex; flex-direction: column; box-shadow: 0 0 40px rgba(79,110,247,0.12); }
         .app-status { display: none; }
-        .app-canvas { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; --pad: 16px; }
+        .app-canvas { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 
         .loading { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: #94a3b8; font-size: 14px; }
         .loading-spinner { width: 40px; height: 40px; border: 3px solid #e8edf8; border-top-color: #4f6ef7; border-radius: 50%; animation: spin 0.8s linear infinite; }
@@ -36,21 +36,15 @@
 
         /* コンポーネント */
         .comp-header { font-weight: 700; font-size: 18px; padding: 8px 4px; }
-        .comp-text { font-size: 14px; line-height: var(--lead, 1.7); padding: 4px; color: #475569; }
-        .comp-btn { width: 100%; min-height: 52px; padding: 12px 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; line-height: 1.35; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
+        .comp-text { font-size: 14px; line-height: 1.7; padding: 4px; color: #475569; }
+        .comp-btn { width: 100%; padding: 14px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: opacity 0.15s; }
         .comp-btn:active { opacity: 0.7; }
-        .comp-input { width: 100%; background: #f8faff; border: 1.5px solid #94a3b8; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #1e293b; outline: none; font-family: inherit; }
+        .comp-input { width: 100%; background: #f8faff; border: 1.5px solid #d1d9f0; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: #1e293b; outline: none; font-family: inherit; }
         .comp-input:focus { border-color: #4f6ef7; }
         .comp-image-wrap { border-radius: 12px; overflow: hidden; background: #f0f4ff; }
         .comp-image-wrap img { width: 100%; object-fit: cover; display: block; }
         .comp-image-title { font-weight: 700; font-size: 14px; color: #1e293b; margin-top: 8px; }
-        .comp-image-desc { font-size: 12px; color: #64748b; margin-top: 2px; }
-        .comp-input-label { display: block; font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
-        .comp-input-row { display: flex; align-items: center; gap: 8px; }
-        .comp-input-row .comp-input { flex: 1; min-width: 0; }
-        .comp-input-unit { font-size: 15px; font-weight: 700; color: #334155; flex-shrink: 0; }
-        .comp-divider { border: none; border-top: 2px solid #e2e8f0; margin: 4px 0; }
-        .comp-space { height: 16px; }
+        .comp-image-desc { font-size: 12px; color: #94a3b8; margin-top: 2px; }
 
         /* グラフ */
         .chart-wrap { background: #f8faff; border: 1.5px solid #d1d9f0; border-radius: 14px; padding: 14px; }
@@ -97,7 +91,7 @@
         /* レビュー */
         .review-tap-btn { width: 100%; background: #fff7ed; border: 1.5px solid #fed7aa; border-radius: 14px; padding: 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: inherit; }
         .review-tap-label { font-size: 13px; font-weight: 700; color: #ea580c; display: flex; align-items: center; gap: 8px; }
-        .review-tap-sub { font-size: 11px; color: #9a3412; }
+        .review-tap-sub { font-size: 11px; color: #fed7aa; }
         .review-item-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #fff3e0; }
         .review-item-label { font-size: 13px; color: #1e293b; font-weight: 600; }
         .review-score-row { display: flex; gap: 4px; }
@@ -133,108 +127,6 @@
         .edit-footer { display: flex; gap: 10px; }
         .edit-cancel { flex: 1; padding: 12px; background: #e8edf8; color: #64748b; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
         .edit-save { flex: 2; padding: 12px; background: #4f6ef7; color: #fff; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
-
-        /* ===== 伝わるラボのレイアウト部品（エディターと公開アプリで共通） ===== */
-        .rb-bleed { margin-left: calc(-1 * var(--pad, 16px)); margin-right: calc(-1 * var(--pad, 16px)); }
-        .rb-first { margin-top: calc(-1 * var(--pad, 16px)); }
-        .rb-last  { margin-bottom: calc(-1 * var(--pad, 16px)); }
-        .rb-banner { color: #fff; padding: 22px var(--pad, 16px) 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
-        .rb-mark { flex: none; display: block; }
-        .rb-mark svg { width: 42px; height: 42px; display: block; }
-        .rb-banner-main { flex: 1; min-width: 0; }
-        .rb-kicker { display: block; font-size: 13px; font-weight: 700; letter-spacing: .12em; opacity: .92; margin-bottom: 3px; }
-        .rb-title { display: block; font: 900 26px/1.25 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; letter-spacing: .02em; word-break: auto-phrase; }
-        .rb-en { display: block; font-size: 13px; font-weight: 400; line-height: 1.4; opacity: .88; margin-top: 3px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-        .rb-badge { flex-basis: 100%; }
-        .rb-badge span { display: inline-block; font-weight: 700; font-size: 15px; line-height: 1.4; padding: 4px 14px; border-radius: 999px; background: #fff; }
-        .rb-badge.yellow span { background: #facc15; color: #1e293b; }
-
-        .rb-callout-bar { border-left: 6px solid currentColor; padding: 2px 0 2px 14px; }
-        .rb-callout-bar .rb-hl { display: block; font-weight: 700; font-size: 21px; line-height: 1.4; }
-        .rb-callout-bar .rb-sub { display: block; font-size: 16px; line-height: var(--lead, 1.7); margin-top: 4px; color: #1e293b; }
-        .rb-callout-bar .rb-en { color: #475569; opacity: 1; }
-        .rb-callout-big { text-align: center; }
-        .rb-callout-big .rb-hl { display: block; font: 900 36px/1.12 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; letter-spacing: -.02em; margin-bottom: 8px; word-break: auto-phrase; }
-        .rb-callout-big .rb-sub { display: block; font-size: 16px; font-weight: 700; line-height: 1.5; }
-        .rb-callout-big .rb-en { opacity: .85; }
-        .rb-callout-big.has-img { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: 12px; text-align: left; align-items: center; margin-right: calc(-1 * var(--pad, 16px)); }
-        .rb-callout-big.has-img .rb-hl { font-size: 32px; }
-        .rb-imgwrap { align-self: stretch; min-height: 140px; border-radius: 50% 0 0 50% / 50% 0 0 50%; overflow: hidden; background: #f1f5f9; }
-        .rb-imgwrap svg, .rb-imgwrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .rb-callout-box { border-radius: 12px; padding: 14px 16px; font-size: 15px; line-height: 1.6; }
-        .rb-callout-box .rb-hl { display: block; font-weight: 900; font-size: 18px; margin-bottom: 2px; }
-        .rb-callout-box .rb-en { opacity: .85; }
-
-        .rb-list { list-style: none; margin: 0; padding: 0; }
-        .rb-list-rows li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 10px; padding: 12px 0; border-bottom: 1px solid #e5e7eb; font-size: 16px; line-height: var(--lead, 1.6); }
-        .rb-list-rows li > b { font-weight: 700; color: #1e293b; display: flex; gap: 6px; align-items: baseline; }
-        .rb-list-cards { display: flex; flex-direction: column; gap: 10px; }
-        .rb-list-cards li { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 16px; line-height: 1.5; }
-        .rb-list-cards li > b, .rb-list-tiles li > b { display: flex; align-items: center; gap: 6px; font-size: 13px; letter-spacing: .06em; margin-bottom: 3px; }
-        .rb-list-tiles { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 8px; }
-        .rb-list-tiles li { border-radius: 10px; padding: 10px 11px; font-size: 14px; line-height: 1.45; }
-        .rb-li-text { color: #1e293b; display: block; }
-        .rb-li-en { display: block; font-size: 12px; color: #64748b; line-height: 1.4; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-
-        .rb-steps { border-radius: 12px; padding: 14px 12px 16px; }
-        .rb-steps-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
-        .rb-steps-row { display: flex; position: relative; }
-        .rb-steps-row::before { content: ""; position: absolute; left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2); top: 27px; height: 4px; border-radius: 2px; background: var(--rb-line); }
-        .rb-step { flex: 1; min-width: 0; text-align: center; position: relative; padding: 0 2px; }
-        .rb-step-time { font-size: 13px; font-weight: 700; height: 18px; line-height: 18px; }
-        .rb-step-dot { width: 18px; height: 18px; border-radius: 50%; margin: 2px auto 6px; box-shadow: 0 0 0 3px #fff; position: relative; z-index: 1; }
-        .rb-step-label { font-size: 14px; font-weight: 700; color: #111827; line-height: 1.35; }
-        .rb-step-sub { font-size: 12px; color: #4b5563; line-height: 1.35; }
-        .rb-steps-col { position: relative; }
-        .rb-steps-col::before { content: ""; position: absolute; left: calc(4.4em + 17px); top: 10px; bottom: 10px; width: 4px; border-radius: 2px; background: var(--rb-line); }
-        .rb-steps-col .rb-step { display: grid; grid-template-columns: 4.4em 18px minmax(0, 1fr); column-gap: 10px; text-align: left; align-items: start; padding: 0 0 12px; }
-        .rb-steps-col .rb-step:last-child { padding-bottom: 0; }
-        .rb-steps-col .rb-step-time { text-align: right; height: auto; }
-        .rb-steps-col .rb-step-dot { margin: 0; }
-
-        .rb-figure { border-radius: 12px; overflow: hidden; background: #f1f5f9; }
-        .rb-figure svg, .rb-figure img { display: block; width: 100%; height: auto; }
-        .rb-figure-cap { font-size: 13px; color: #475569; margin-top: 6px; line-height: 1.5; }
-        .rb-card-img { height: 120px; border-radius: 12px; overflow: hidden; background: #f1f5f9; }
-        .rb-card-img svg, .rb-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .rb-card-title { font-weight: 700; font-size: 15px; color: #1e293b; margin-top: 8px; }
-        .rb-card-desc { font-size: 13px; color: #475569; margin-top: 2px; line-height: 1.5; }
-
-        .rb-footer { font-size: 13px; color: #475569; text-align: center; padding: 4px 0; line-height: 1.6; }
-        .rb-footer-band { background: #0f172a; color: #cbd5e1; text-align: left; padding: 16px var(--pad, 16px); }
-
-        .rb-btn-sub { display: block; font-size: 12px; font-weight: 400; opacity: .9; margin-top: 2px; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-        .rb-img-empty { height: 120px; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 28px; background: repeating-linear-gradient(-45deg, #f1f5f9 0 10px, #e2e8f0 10px 11px); }
-        .rb-chart { background: #f8faff; border: 1.5px solid #d1d9f0; border-radius: 14px; padding: 14px; }
-        .rb-chart-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .rb-chart-axis { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: #475569; margin: -4px 0 8px; }
-        .rb-chart-axis span { background: #f1f5f9; border-radius: 6px; padding: 1px 7px; }
-        .rb-chart-note { font-size: 10px; font-weight: 700; color: #64748b; background: #e2e8f0; border-radius: 99px; padding: 1px 8px; margin-left: auto; }
-        .rb-chart-empty { text-align: center; color: #64748b; font-size: 12px; padding: 18px 0; line-height: 1.8; }
-        .rb-chart-empty i { display: block; font-size: 24px; margin-bottom: 6px; color: #cbd5e1; }
-        .rb-bars { display: flex; align-items: flex-end; gap: 6px; height: 128px; border-bottom: 1.5px solid #cbd5e1; padding: 0 4px; overflow-x: auto; }
-        .rb-bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 34px; flex: 1 0 34px; }
-        .rb-bar-val { font-size: 10px; font-weight: 700; margin-bottom: 2px; }
-        .rb-bar { width: 24px; border-radius: 4px 4px 0 0; min-height: 4px; }
-        .rb-bar-label { font-size: 9px; color: #64748b; margin-top: 4px; white-space: nowrap; }
-        .rb-chart-max { font-size: 9px; color: #64748b; text-align: right; margin-top: 2px; }
-        .rb-pie-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 10px; color: #475569; }
-        .rb-pie-legend span { display: inline-flex; align-items: center; gap: 3px; }
-        .rb-pie-legend i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-        /* 自由レイアウト（位置は cqw＝枠のはばの1%。どの画面はばでもそのまま拡大・縮小） */
-        .rb-free { container-type: inline-size; position: relative; overflow: hidden; }
-        .rb-free-in { position: relative; }
-        .rb-fi { position: absolute; box-sizing: border-box; }
-        .rb-fi-text { display: flex; flex-direction: column; white-space: pre-wrap; overflow-wrap: break-word; }
-        .rb-fi-text > span { display: block; }
-        .rb-fi-fig, .rb-fi-img, .rb-fi-svg { overflow: hidden; }
-        .rb-fi-mark svg, .rb-fi-fig svg, .rb-fi-svg svg, .rb-fi-img img, .rb-fi-fig img { width: 100%; height: 100%; display: block; }
-        .rb-fi-img img { object-fit: cover; }
-        .rb-fi .rb-img-empty { width: 100%; height: 100%; min-height: 0; }
-        .rb-fi-icon { display: flex; align-items: center; justify-content: center; line-height: 1; }
-        .rb-fi-tail { position: absolute; width: 6cqw; height: 6cqw; box-sizing: border-box; border-top-color: transparent !important; border-left-color: transparent !important; }
-        .rb-fi-tail-bottom { left: 18%; bottom: -3cqw; transform: rotate(45deg); }
-        .rb-fi-tail-left { left: -3cqw; top: calc(50% - 3cqw); transform: rotate(135deg); }
     </style>
 </head>
 <body>
@@ -342,7 +234,6 @@
     // =====================================================================
 
     var appPages = {};
-    var appThemeRaw = null;   // アプリ全体の見た目（エディターの「アプリ全体の見た目」）
     var currentPageId = '';
     var currentUserName = '';
     var editingRowId = '';
@@ -357,7 +248,6 @@
             var previewData = localStorage.getItem('sample_preview_appPages');
             if (previewData) {
                 var parsed = JSON.parse(previewData);
-                if (parsed) { appThemeRaw = parsed._design ? parsed._design.theme : null; delete parsed._design; }  // _design は画面ではない
                 if (parsed && Object.keys(parsed).length > 0) {
                     appPages = parsed;
                 }
@@ -441,21 +331,16 @@
         document.getElementById('app-page-name').textContent = page.name || '';
         var canvas = document.getElementById('app-canvas');
         canvas.innerHTML = '';
-        applyThemeToCanvas(canvas, appThemeRaw, 16, 0);
         var comps = page.components || [];
         if (comps.length === 0) {
             canvas.innerHTML = '<div style="color:#94a3b8;font-size:13px;text-align:center;padding:40px;">パーツがありません。</div>';
             return;
         }
         for (var i = 0; i < comps.length; i++) {
-            var el = buildCompEl(comps[i], i === 0, i === comps.length - 1);
+            var el = buildCompEl(comps[i]);
             if (el) canvas.appendChild(el);
         }
-        // 画面が切りかわったら、いちばん上から見せる
         canvas.scrollTop = 0;
-        var sp = canvas.parentNode;
-        while (sp && sp !== document.body) { if (sp.scrollTop) sp.scrollTop = 0; sp = sp.parentNode; }
-        window.scrollTo(0, 0);
         var needLoad = false;
         for (var j = 0; j < comps.length; j++) {
             if (comps[j].type === 'chart' || comps[j].type === 'recordList' || comps[j].type === 'memoList') { needLoad = true; break; }
@@ -463,390 +348,10 @@
         if (needLoad) loadAndRenderChart();
     }
 
-    // 白い文字とのコントラスト比 4.5 以上になる色（エディターの BTN_COLORS と同じ）
-    var colorMap = { indigo: '#3b5bdb', emerald: '#047857', rose: '#be123c', orange: '#c2410c', purple: '#6d28d9', slate: '#475569' };
+    var colorMap = { indigo: '#4f6ef7', emerald: '#10b981', rose: '#f43f5e', slate: '#64748b' };
 
-    // =====================================================================
-    // 伝わるラボのレイアウト部品（エディターと公開アプリで同じコード）
-    //   見出しの帯・大事なこと・箇条書き・流れ（図）・図／画像・発信元・グラフ
-    //   マークと絵は伝わるラボ（デザイン/index.html）と同じものを使っています
-    //   data-f="…" はエディターでダブルクリックして文字を直すための目印（公開アプリでは何もしない）
-    // =====================================================================
-    var ACCENTS = {
-        red:    { label: '赤（緊急）', hex: '#c8102e', dark: '#8f0b21', light: '#f87171', tint: '#fef2f2', ink: '#9f1239' },
-        orange: { label: 'オレンジ',   hex: '#c2410c', dark: '#7c2d12', light: '#fb923c', tint: '#fff7ed', ink: '#9a3412' },
-        blue:   { label: '青',         hex: '#1d4ed8', dark: '#1e3a8a', light: '#60a5fa', tint: '#eff6ff', ink: '#1e3a8a' },
-        green:  { label: '緑',         hex: '#047857', dark: '#064e3b', light: '#34d399', tint: '#ecfdf5', ink: '#065f46' },
-        purple: { label: 'むらさき',   hex: '#6d28d9', dark: '#4c1d95', light: '#a78bfa', tint: '#f5f3ff', ink: '#5b21b6' },
-        navy:   { label: '紺',         hex: '#1e293b', dark: '#0f172a', light: '#64748b', tint: '#f1f5f9', ink: '#1e293b' }
-    };
-    function accentOf(k) { return ACCENTS[k] || ACCENTS.red; }
-
-    var MARKS = {
-        none:  { label: 'なし', svg: '' },
-        warn:  { label: '警告マーク', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L38 36 H2 Z" fill="#ffd400" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round"/><rect x="18" y="13" width="4" height="13" rx="2" fill="#1a1a1a"/><circle cx="20" cy="31" r="2.4" fill="#1a1a1a"/></svg>' },
-        tag:   { label: 'セール（%）', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 21 L19 4 H36 V21 L20 37 Z" fill="#f59e0b" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round"/><circle cx="29" cy="11" r="3" fill="#fff" stroke="#1a1a1a" stroke-width="2"/><text x="19" y="27" font-size="13" font-weight="700" text-anchor="middle" fill="#1a1a1a" font-family="sans-serif">%</text></svg>' },
-        cal:   { label: 'カレンダー', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="29" rx="3" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/><path d="M4 10a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v6H4z" fill="#2563eb" stroke="#1a1a1a" stroke-width="2.5"/><path d="M12 3v8M28 3v8" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round"/><text x="20" y="31" font-size="13" font-weight="700" text-anchor="middle" fill="#1a1a1a" font-family="sans-serif">12</text></svg>' },
-        info:  { label: 'お知らせ（i）', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#1a1a1a" stroke-width="2.5"/><rect x="18" y="17" width="4" height="13" rx="2" fill="#1a1a1a"/><circle cx="20" cy="11.5" r="2.4" fill="#1a1a1a"/></svg>' },
-        check: { label: 'チェック', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#4ade80" stroke="#1a1a1a" stroke-width="2.5"/><path d="M12 20.5l5.5 5.5L28.5 14" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
-        heart: { label: 'ハート（健康）', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35C8 26 3 19 3 12.5A8.5 8.5 0 0 1 20 8a8.5 8.5 0 0 1 17 4.5C37 19 32 26 20 35z" fill="#f9a8d4" stroke="#1a1a1a" stroke-width="2.5" stroke-linejoin="round"/></svg>' }
-    };
-
-    // サンプルの絵（伝わるラボの地図とパンの絵）
-    var FIGS = {
-        map:   { label: '地図（伝わるラボのメール）', svg: '<svg viewBox="0 0 300 160" role="img" aria-label="地図：川沿いが浸水の危険、北に避難所"><rect width="300" height="160" fill="#e8f1df"/><path d="M0 118 C60 96 110 140 170 118 S260 92 300 110 V160 H0Z" fill="#7fb2f0" opacity=".45"/><path d="M0 128 C60 106 110 150 170 128 S260 102 300 120" fill="none" stroke="#2f73d6" stroke-width="9" stroke-linecap="round"/><g fill="#fff" stroke="#c9cdbf"><rect x="40" y="70" width="22" height="16"/><rect x="72" y="62" width="18" height="14"/><rect x="128" y="74" width="24" height="16"/><rect x="214" y="66" width="20" height="16"/></g><path d="M100 104 L150 46" stroke="#c8102e" stroke-width="3" stroke-dasharray="6 5" fill="none"/><circle cx="100" cy="106" r="7" fill="#0b57d0" stroke="#fff" stroke-width="2.5"/><rect x="138" y="18" width="62" height="26" rx="5" fill="#1f7a4d"/><text x="169" y="36" fill="#fff" font-size="13" text-anchor="middle" font-family="sans-serif" font-weight="700">避難所</text><text x="206" y="35" fill="#1f7a4d" font-size="10" font-family="sans-serif" font-weight="700">Shelter</text><text x="114" y="104" fill="#0b3d91" font-size="11" font-family="sans-serif" font-weight="700">現在地</text><text x="222" y="152" fill="#1d4f9a" font-size="11" font-family="sans-serif" font-weight="700">浸水のおそれ</text></svg>' },
-        bread: { label: 'パン（伝わるラボのポスター）', svg: '<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="焼きたてのパンのイラスト"><rect width="300" height="200" fill="#f6e3c3"/><circle cx="150" cy="215" r="150" fill="#efcf98"/><circle cx="150" cy="215" r="104" fill="#e9c184"/><g transform="rotate(-28 128 96)"><rect x="58" y="80" width="140" height="32" rx="16" fill="#d99c55"/><path d="M82 86l11 19M108 86l11 19M134 86l11 19M160 86l11 19" stroke="#a86a2c" stroke-width="4" stroke-linecap="round"/></g><ellipse cx="190" cy="128" rx="48" ry="32" fill="#c07c42"/><path d="M162 118q28-14 56 0M166 133q24-10 48 0" stroke="#93582a" stroke-width="4" fill="none" stroke-linecap="round"/><g fill="#eab062" stroke="#b5732d" stroke-width="2.5"><ellipse cx="96" cy="150" rx="17" ry="11" transform="rotate(-28 96 150)"/><ellipse cx="144" cy="150" rx="17" ry="11" transform="rotate(28 144 150)"/><ellipse cx="108" cy="141" rx="14" ry="15"/><ellipse cx="132" cy="141" rx="14" ry="15"/><ellipse cx="120" cy="137" rx="14" ry="17"/></g><path d="M74 46l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM228 40l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM238 84l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff"/></svg>' }
-    };
-
-    // 箇条書きの見出しにつけるアイコン
-    var LIST_ICONS = [
-        { v: '', label: 'なし' }, { v: 'fa-star', label: '星' }, { v: 'fa-calendar-days', label: '日にち' },
-        { v: 'fa-clock', label: '時間' }, { v: 'fa-location-dot', label: '場所' }, { v: 'fa-car', label: '車' },
-        { v: 'fa-pen', label: 'えんぴつ' }, { v: 'fa-house', label: '家・建物' }, { v: 'fa-bag-shopping', label: '持ち物' },
-        { v: 'fa-person-running', label: '運動' }, { v: 'fa-utensils', label: '食事' }, { v: 'fa-moon', label: '睡眠' },
-        { v: 'fa-user', label: '人' }, { v: 'fa-yen-sign', label: 'お金' }, { v: 'fa-phone', label: '電話' },
-        { v: 'fa-circle-info', label: 'お知らせ' }, { v: 'fa-triangle-exclamation', label: '注意' }, { v: 'fa-check', label: 'チェック' }
-    ];
-
-    // アプリ全体の見た目（伝わるラボの「UDフォント」「行間を広げる」「ゆとりを作る」）
-    var THEME_BG = {
-        white: { label: '白', hex: '#ffffff' },
-        cream: { label: 'クリーム', hex: '#fff8ec' },
-        gray:  { label: 'うすい灰色', hex: '#f8fafc' },
-        blue:  { label: 'うすい青', hex: '#f0f6ff' }
-    };
-    var THEME_FONT = {
-        normal: { label: 'ふつう', css: "'Noto Sans JP', sans-serif" },
-        ud:     { label: 'UDフォント', css: "'BIZ UDPGothic', 'Noto Sans JP', sans-serif" }
-    };
-    function defaultTheme() { return { bg: 'white', font: 'normal', lead: 'normal', space: 'normal' }; }
-    function normTheme(t) {
-        var d = defaultTheme(); t = t || {};
-        return { bg: THEME_BG[t.bg] ? t.bg : d.bg, font: THEME_FONT[t.font] ? t.font : d.font,
-                 lead: t.lead === 'wide' ? 'wide' : 'normal', space: t.space === 'wide' ? 'wide' : 'normal' };
-    }
-    function themeMetrics(theme, basePad, edgeExtra) {
-        var t = normTheme(theme);
-        var pad = t.space === 'wide' ? basePad + 6 : basePad;
-        return { bg: THEME_BG[t.bg].hex, font: THEME_FONT[t.font].css, pad: pad, gap: t.space === 'wide' ? 20 : 12,
-                 edgePad: pad + (edgeExtra || 0), lead: t.lead === 'wide' ? '1.95' : '1.7' };
-    }
-    // basePad: キャンバスのふつうの余白。edgeExtra: プレビューの枠線ぶん（帯を画面のはしまで広げるため）
-    function applyThemeToCanvas(el, theme, basePad, edgeExtra) {
-        var m = themeMetrics(theme, basePad, edgeExtra);
-        el.style.background = m.bg;
-        el.style.fontFamily = m.font;
-        el.style.padding = m.pad + 'px';
-        el.style.gap = m.gap + 'px';
-        el.style.setProperty('--pad', m.edgePad + 'px');
-        el.style.setProperty('--lead', m.lead);
-    }
-    function themeStyleString(theme, basePad, edgeExtra) {
-        var m = themeMetrics(theme, basePad, edgeExtra);
-        return 'background:' + m.bg + ';font-family:' + m.font.replace(/"/g, "'") + ';padding:' + m.pad + 'px;gap:' + m.gap + 'px;--pad:' + m.edgePad + 'px;--lead:' + m.lead + ';';
-    }
-    function themeBgHex(theme) { return THEME_BG[normTheme(theme).bg].hex; }
-
-    function rbEsc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function rbBr(s) { return rbEsc(s).replace(/\n/g, '<br>'); }
-    function rbImg(src, alt) {
-        var s = String(src || '');
-        if (s.indexOf('preset:') === 0) {
-            var f = FIGS[s.substr(7)];
-            if (!f) return '';
-            return f.svg.replace('<svg ', '<svg role="img" aria-label="' + rbEsc(alt || f.label) + '" ');
-        }
-        if (!s || s === 'url') return '';
-        return '<img src="' + rbEsc(s) + '" alt="' + rbEsc(alt || '') + '" onerror="this.style.display=\'none\'">';
-    }
-    function isRichType(t) { return t === 'banner' || t === 'callout' || t === 'list' || t === 'steps' || t === 'footer' || t === 'image' || t === 'free'; }
-
-    // ---- 記録するデータ（数字の入力欄）。どの画面でも同じ番号・色になる ----
-    var DATA_COLORS = ['#2563eb', '#db2777', '#059669', '#d97706', '#7c3aed', '#0891b2', '#dc2626', '#4d7c0f'];
-    var CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
-    function dataSourcesOf(pages) {
-        var out = [], keys = Object.keys(pages || {});
-        for (var i = 0; i < keys.length; i++) {
-            if (keys[i].charAt(0) === '_') continue;
-            var cs = (pages[keys[i]] && pages[keys[i]].components) || [];
-            for (var j = 0; j < cs.length; j++) {
-                var c = cs[j];
-                if (c.type === 'input' && c.inputKey !== 'memo') {
-                    var n = out.length;
-                    out.push({ id: c.id, label: c.label || c.placeholder || ('データ' + (n + 1)), unit: c.unit || '', page: keys[i],
-                               n: n + 1, mark: CIRCLED[n] || String(n + 1), color: DATA_COLORS[n % DATA_COLORS.length] });
-                }
-            }
-        }
-        return out;
-    }
-    function dataSourceById(pages, id) {
-        var ds = dataSourcesOf(pages);
-        for (var i = 0; i < ds.length; i++) if (ds[i].id === id) return ds[i];
-        return null;
-    }
-
-    // ---- グラフ（エディター・ためす・公開アプリで同じ見た目）----
-    function rbDateLabel(dateStr) {
-        if (!dateStr) return '';
-        var s = String(dateStr);
-        var m1 = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (m1) return parseInt(m1[2], 10) + '/' + parseInt(m1[3], 10);
-        var months = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
-        var m2 = s.match(/(\w{3})\s+(\d{1,2})\s+(\d{4})/);
-        if (m2 && months[m2[1]]) return months[m2[1]] + '/' + parseInt(m2[2], 10);
-        var m3 = s.match(/^(\d{1,2})\/(\d{1,2})/);
-        if (m3) return m3[1] + '/' + m3[2];
-        return s;
-    }
-    function rbChartTitle(comp, pages) {
-        if (comp.chartTitle) return comp.chartTitle;
-        var ds = dataSourceById(pages, comp.valueInputId);
-        return ds ? ds.label + (ds.unit ? '（' + ds.unit + '）' : '') + 'のグラフ' : 'グラフ';
-    }
-    // records: [{date, value}] / o: {title, type, maxY, color, note, empty}
-    function rbChart(records, o) {
-        o = o || {};
-        var color = o.color || '#2563eb', type = o.type === 'line' ? 'line' : 'bar';   // 円グラフは使わない（わかりやすさのため、棒と折れ線だけ）
-        var icon = type === 'line' ? 'fa-chart-line' : (type === 'pie' ? 'fa-chart-pie' : 'fa-chart-column');
-        var head = '<div class="rb-chart-title" style="color:' + color + ';"><i class="fa-solid ' + icon + '" aria-hidden="true"></i><span data-f="chartTitle">' + rbEsc(o.title || 'グラフ') + '</span>'
-            + (o.note ? '<span class="rb-chart-note">' + rbEsc(o.note) + '</span>' : '') + '</div>'
-            // 軸の意味（よこ・たて）をいつも書いておく
-            + (o.yLabel && type !== 'pie' ? '<div class="rb-chart-axis"><span>よこ：' + rbEsc(o.xLabel || '記録した日') + '</span><span>たて：' + rbEsc(o.yLabel) + '</span></div>' : '');
-        if (!records || records.length === 0) {
-            return head + '<div class="rb-chart-empty"><i class="fa-solid ' + icon + '" aria-hidden="true"></i>' + (o.empty || 'データを入力すると<br>グラフが表示されます') + '</div>';
-        }
-        var vals = [];
-        for (var i = 0; i < records.length; i++) vals.push(parseFloat(records[i].value) || 0);
-        if (type === 'pie') return head + rbPie(records, vals);
-        if (type === 'line') return head + rbLine(records, vals, o.maxY, color);
-        return head + rbBars(records, vals, o.maxY, color);
-    }
-    function rbBars(records, vals, maxYSet, color) {
-        var maxY = 0.001, i;
-        for (i = 0; i < vals.length; i++) if (vals[i] > maxY) maxY = vals[i];
-        if (maxYSet != null && maxYSet > 0) maxY = maxYSet;
-        var h = '';
-        for (i = 0; i < records.length; i++) {
-            var ratio = Math.max(0, Math.min(1, vals[i] / maxY));
-            h += '<div class="rb-bar-col"><div class="rb-bar-val" style="color:' + color + ';">' + rbEsc(vals[i]) + '</div>'
-                + '<div class="rb-bar" style="height:' + Math.max(4, Math.round(ratio * 100)) + 'px;background:' + color + ';"></div>'
-                + '<div class="rb-bar-label">' + rbEsc(rbDateLabel(records[i].date)) + '</div></div>';
-        }
-        return '<div class="rb-bars">' + h + '</div>' + (maxYSet != null && maxYSet > 0 ? '<div class="rb-chart-max">（上限: ' + rbEsc(maxYSet) + '）</div>' : '');
-    }
-    function rbLine(records, vals, maxYSet, color) {
-        var W = 280, H = 110, pad = 24, maxY = 0.001, i;
-        for (i = 0; i < vals.length; i++) if (vals[i] > maxY) maxY = vals[i];
-        if (maxYSet != null && maxYSet > 0) maxY = maxYSet;
-        var n = vals.length, pts = [];
-        for (i = 0; i < n; i++) {
-            var x = pad + (n === 1 ? (W - pad * 2) / 2 : i * (W - pad * 2) / (n - 1));
-            var y = H - pad - (Math.min(vals[i], maxY) / maxY) * (H - pad * 2);
-            pts.push({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 });
-        }
-        var d = '';
-        for (i = 0; i < pts.length; i++) d += (i ? 'L' : 'M') + pts[i].x + ',' + pts[i].y + ' ';
-        var svg = '<svg width="100%" viewBox="0 0 ' + W + ' ' + H + '" style="overflow:visible;display:block;" aria-hidden="true">'
-            + '<path d="' + d + 'L' + pts[n - 1].x + ',' + (H - pad) + ' L' + pts[0].x + ',' + (H - pad) + ' Z" fill="' + color + '" opacity="0.12"/>'
-            + '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-        for (i = 0; i < pts.length; i++) {
-            svg += '<circle cx="' + pts[i].x + '" cy="' + pts[i].y + '" r="4" fill="' + color + '"/>'
-                + '<text x="' + pts[i].x + '" y="' + (pts[i].y - 7) + '" text-anchor="middle" font-size="9" font-weight="700" fill="' + color + '">' + rbEsc(vals[i]) + '</text>'
-                + '<text x="' + pts[i].x + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="#64748b">' + rbEsc(rbDateLabel(records[i].date)) + '</text>';
-        }
-        return svg + '</svg>';
-    }
-    function rbPie(records, vals) {
-        var colors = ['#2563eb', '#059669', '#d97706', '#db2777', '#7c3aed', '#0891b2', '#dc2626', '#4d7c0f'];
-        var CX = 100, CY = 85, R = 70, total = 0, i;
-        for (i = 0; i < vals.length; i++) total += Math.abs(vals[i]) || 1;
-        var svg = '<svg width="100%" viewBox="0 0 200 175" style="overflow:visible;display:block;" aria-hidden="true">', ang = -Math.PI / 2, legend = '';
-        for (i = 0; i < vals.length; i++) {
-            var v = Math.abs(vals[i]) || 1, sw = v / total * 2 * Math.PI;
-            if (sw >= 2 * Math.PI) sw = 2 * Math.PI - 0.0001;
-            var x1 = CX + R * Math.cos(ang), y1 = CY + R * Math.sin(ang), x2 = CX + R * Math.cos(ang + sw), y2 = CY + R * Math.sin(ang + sw);
-            var col = colors[i % colors.length];
-            svg += '<path d="M' + CX + ',' + CY + ' L' + x1.toFixed(2) + ',' + y1.toFixed(2) + ' A' + R + ',' + R + ' 0 ' + (sw > Math.PI ? 1 : 0) + ',1 ' + x2.toFixed(2) + ',' + y2.toFixed(2) + ' Z" fill="' + col + '" opacity="0.88"/>';
-            legend += '<span><i style="background:' + col + ';"></i>' + rbEsc(rbDateLabel(records[i].date)) + '（' + rbEsc(vals[i]) + '）</span>';
-            ang += sw;
-        }
-        return svg + '</svg><div class="rb-pie-legend">' + legend + '</div>';
-    }
-
-    // ---- 自由レイアウト（Wordのように、文字・コメント枠・図形・マーク・絵を好きな場所に置ける部品）----
-    //   位置と大きさは「はば320」を基準にした数。cqw（枠のはばの1%）で描くので、
-    //   どのスマホでも、枠ぜんたいがポスターのようにそのまま拡大・縮小する
-    var FREE_W = 320;
-    function fu(v) { return (Math.round((parseFloat(v) || 0) * 100000 / FREE_W) / 1000) + 'cqw'; }
-    function cssv(s) { return String(s == null ? '' : s).replace(/"/g, "'").replace(/[;<>{}\\]/g, ''); }
-    function freeSvgSafe(s) {
-        s = String(s || '');
-        if (!/^<svg[\s>]/i.test(s)) return '';
-        return s.replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '')
-                .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '').replace(/javascript:/gi, '');
-    }
-    function freeRadius(it) {
-        if (it.rc) return 'border-radius:' + cssv(it.rc) + ';';
-        if (it.rs && it.rs.length === 4) return 'border-radius:' + fu(it.rs[0]) + ' ' + fu(it.rs[1]) + ' ' + fu(it.rs[2]) + ' ' + fu(it.rs[3]) + ';';
-        if (it.shape === 'circle') return 'border-radius:50%;';
-        if (it.shape === 'pill') return 'border-radius:999px;';
-        if (it.shape === 'rect') return '';
-        return it.r ? 'border-radius:' + fu(it.r) + ';' : '';
-    }
-    function freeBorder(it) { return it.bw ? 'border:' + fu(it.bw) + ' solid ' + cssv(it.bc || '#1e293b') + ';' : ''; }
-    function freeItemHtml(it, i) {
-        it = it || {};
-        var k = it.kind || 'text', inner = '';
-        var st = 'left:' + fu(it.x) + ';top:' + fu(it.y) + ';width:' + fu(it.w || 100) + ';z-index:' + (i + 1) + ';';
-        if (it.rot) st += 'transform:rotate(' + (parseFloat(it.rot) || 0) + 'deg);';
-        if (it.op != null && it.op !== '' && parseFloat(it.op) < 1) st += 'opacity:' + Math.max(0.05, parseFloat(it.op) || 0) + ';';
-        if (it.isc) st += 'box-shadow:inset ' + fu(it.isx || 0) + ' ' + fu(it.isy || 0) + ' 0 0 ' + cssv(it.isc) + ';';
-        if (k === 'text') {
-            st += (it.h ? 'min-height:' + fu(it.h) + ';' : '') + (it.bg ? 'background:' + cssv(it.bg) + ';' : '') + freeRadius(it) + freeBorder(it)
-                + 'font-size:' + fu(it.size || 16) + ';color:' + cssv(it.color || '#1e293b') + ';font-weight:' + (parseInt(it.fw, 10) || (it.bold ? 700 : 400)) + ';'
-                + 'text-align:' + (it.align === 'center' || it.align === 'right' ? it.align : 'left') + ';line-height:' + (parseFloat(it.lh) || 1.45) + ';'
-                + (it.pad || it.padx ? 'padding:' + fu(it.pad || 0) + ' ' + fu(it.padx != null && it.padx !== '' ? it.padx : (it.pad || 0)) + ';' : '')
-                + (it.ff ? 'font-family:' + cssv(it.ff) + ';' : '') + (it.ls ? 'letter-spacing:' + fu(it.ls) + ';' : '')
-                + (it.wb ? 'word-break:' + cssv(it.wb) + ';' : '')
-                + (it.va === 'middle' ? 'justify-content:center;' : it.va === 'bottom' ? 'justify-content:flex-end;' : '');
-            inner = '<span data-f="items.' + i + '.text">' + rbEsc(it.text || '') + '</span>';
-            if (it.tail && it.bg) inner += '<i class="rb-fi-tail rb-fi-tail-' + (it.tail === 'left' ? 'left' : 'bottom') + '" style="background:' + cssv(it.bg) + ';' + freeBorder(it) + '"></i>';
-        } else if (k === 'btn') {
-            // ボタン（押すと画面を切りかえる など）。中身はエディター・公開アプリがそれぞれ入れる
-            inner = typeof freeBtnInner === 'function' ? freeBtnInner(it, i) : '';
-        } else {
-            st += 'height:' + fu(it.h || it.w || 60) + ';';
-            if (k === 'shape') {
-                st += 'background:' + cssv(it.bg || '#fde68a') + ';' + freeRadius(it) + freeBorder(it);
-            } else if (k === 'icon') {
-                st += 'font-size:' + fu((it.h || it.w || 40) * 0.8) + ';color:' + cssv(it.color || '#1e293b') + ';';
-                inner = '<i class="fa-solid ' + rbEsc(it.icon || 'fa-star') + '" aria-hidden="true"></i>';
-            } else {
-                st += freeRadius(it) + (it.bg ? 'background:' + cssv(it.bg) + ';' : '') + freeBorder(it);
-                if (k === 'mark') inner = (MARKS[it.mark] && MARKS[it.mark].svg) || '';
-                else if (k === 'fig') inner = rbImg('preset:' + (it.fig || ''), it.alt || '');
-                else if (k === 'img') inner = rbImg(it.src || '', it.alt || '');
-                else if (k === 'svg') inner = freeSvgSafe(it.svg);
-                if (!inner && (k === 'img' || k === 'fig')) inner = '<div class="rb-img-empty"><i class="fa-solid fa-image" aria-hidden="true"></i></div>';
-            }
-        }
-        return '<div class="rb-fi rb-fi-' + rbEsc(k) + '" data-i="' + i + '" style="' + st + '">' + inner + '</div>';
-    }
-    function freeHtml(comp, ctx) {
-        var its = comp.items || [], h = '';
-        for (var i = 0; i < its.length; i++) h += freeItemHtml(its[i], i);
-        return '<div class="rb-free rb-bleed' + (ctx.first && comp.top !== false ? ' rb-first' : '') + '"' + (comp.bg ? ' style="background:' + cssv(comp.bg) + ';"' : '') + '>'
-            + '<div class="rb-free-in" style="height:' + fu(comp.h || 200) + ';">' + h + '</div></div>';
-    }
-
-    // comp を HTML にする。ctx.first: 画面の一番上か / ctx.last: 一番下か
-    function richHtml(comp, ctx) {
-        ctx = ctx || {};
-        var a = accentOf(comp.color), i, items, h;
-        if (comp.type === 'free') return freeHtml(comp, ctx);
-
-        if (comp.type === 'banner') {
-            var bg = comp.bannerStyle === 'gradient'
-                ? 'radial-gradient(120% 90% at 100% 0%,' + a.light + ' 0%,transparent 55%),linear-gradient(140deg,' + a.dark + ',' + a.hex + ')'
-                : a.hex;
-            var mk = (MARKS[comp.mark] && MARKS[comp.mark].svg) ? '<span class="rb-mark">' + MARKS[comp.mark].svg + '</span>' : '';
-            var yellow = comp.badgeStyle === 'yellow';
-            var badge = comp.badge ? '<div class="rb-badge' + (yellow ? ' yellow' : '') + '"><span data-f="badge" style="color:' + (yellow ? '#1e293b' : a.hex) + ';">' + rbEsc(comp.badge) + '</span></div>' : '';
-            return '<div class="rb-banner rb-bleed' + (ctx.first ? ' rb-first' : '') + '" style="background:' + bg + ';">' + mk
-                + '<div class="rb-banner-main">' + (comp.kicker ? '<span class="rb-kicker" data-f="kicker">' + rbEsc(comp.kicker) + '</span>' : '')
-                + '<span class="rb-title" data-f="title">' + rbBr(comp.title || '') + '</span>'
-                + (comp.en ? '<span class="rb-en" data-f="en">' + rbEsc(comp.en) + '</span>' : '') + '</div>' + badge + '</div>';
-        }
-
-        if (comp.type === 'callout') {
-            var st = comp.calloutStyle || 'bar';
-            var en = comp.en ? '<span class="rb-en" data-f="en">' + rbEsc(comp.en) + '</span>' : '';
-            if (st === 'big') {
-                var pic = comp.img ? rbImg(comp.img, comp.imgAlt || '') : '';
-                var txt = '<div><span class="rb-hl" data-f="highlight" style="color:' + a.hex + ';">' + rbBr(comp.highlight || '') + '</span>'
-                    + (comp.text ? '<span class="rb-sub" data-f="text" style="color:' + a.ink + ';">' + rbBr(comp.text) + '</span>' : '') + en + '</div>';
-                return '<div class="rb-callout-big' + (pic ? ' has-img' : '') + '">' + txt + (pic ? '<div class="rb-imgwrap">' + pic + '</div>' : '') + '</div>';
-            }
-            if (st === 'box') {
-                return '<div class="rb-callout-box" style="background:' + a.tint + ';color:' + a.ink + ';box-shadow:inset 5px 0 0 ' + a.hex + ';">'
-                    + '<span class="rb-hl" data-f="highlight">' + rbBr(comp.highlight || '') + '</span>' + (comp.text ? '<span data-f="text">' + rbBr(comp.text) + '</span>' : '') + en + '</div>';
-            }
-            return '<div class="rb-callout-bar" style="color:' + a.hex + ';">'
-                + '<span class="rb-hl" data-f="highlight">' + rbBr(comp.highlight || '') + '</span>'
-                + (comp.text ? '<span class="rb-sub" data-f="text">' + rbBr(comp.text) + '</span>' : '') + en + '</div>';
-        }
-
-        if (comp.type === 'list') {
-            items = comp.items || [];
-            var ls = comp.listStyle || 'rows';
-            h = '';
-            for (i = 0; i < items.length; i++) {
-                var it = items[i] || {};
-                var ic = it.icon ? '<i class="fa-solid ' + rbEsc(it.icon) + '" aria-hidden="true"></i>' : '';
-                var lab = '<b style="' + (ls === 'rows' ? '' : 'color:' + a.hex + ';') + '">' + ic + '<span data-f="items.' + i + '.label">' + rbEsc(it.label || '') + '</span></b>';
-                var body = '<div><span class="rb-li-text" data-f="items.' + i + '.text">' + rbBr(it.text || '') + '</span>'
-                    + (it.en ? '<span class="rb-li-en" data-f="items.' + i + '.en">' + rbEsc(it.en) + '</span>' : '') + '</div>';
-                h += '<li' + (ls === 'tiles' ? ' style="background:' + a.hex + '17;"' : '') + '>' + lab + body + '</li>';
-            }
-            var cols = comp.cols === 3 || comp.cols === '3' ? 3 : 2;
-            return '<ul class="rb-list rb-list-' + (ls === 'cards' || ls === 'tiles' ? ls : 'rows') + '" style="--cols:' + cols + ';">' + h + '</ul>';
-        }
-
-        if (comp.type === 'steps') {
-            items = comp.items || [];
-            var col = items.length > 4;
-            h = '';
-            for (i = 0; i < items.length; i++) {
-                var s = items[i] || {};
-                var dot = '<div class="rb-step-dot" style="background:' + a.hex + ';"></div>';
-                var tm = '<div class="rb-step-time" data-f="items.' + i + '.time" style="color:' + a.ink + ';">' + rbEsc(s.time || '') + '</div>';
-                var lb = '<div><div class="rb-step-label" data-f="items.' + i + '.label">' + rbEsc(s.label || '') + '</div>'
-                    + (s.sub ? '<div class="rb-step-sub" data-f="items.' + i + '.sub">' + rbEsc(s.sub) + '</div>' : '') + '</div>';
-                h += '<div class="rb-step">' + tm + dot + lb + '</div>';
-            }
-            return '<div class="rb-steps" style="background:' + a.tint + ';--rb-line:' + a.light + ';--n:' + Math.max(items.length, 1) + ';">'
-                + (comp.title ? '<div class="rb-steps-title" data-f="title" style="color:' + a.ink + ';">' + rbEsc(comp.title) + '</div>' : '')
-                + '<div class="' + (col ? 'rb-steps-col' : 'rb-steps-row') + '">' + h + '</div></div>';
-        }
-
-        if (comp.type === 'footer') {
-            if (comp.footerStyle === 'band') {
-                return '<div class="rb-footer rb-footer-band rb-bleed' + (ctx.last ? ' rb-last' : '') + '" data-f="text">' + rbBr(comp.text || '') + '</div>';
-            }
-            return '<div class="rb-footer" data-f="text">' + rbBr(comp.text || '') + '</div>';
-        }
-
-        if (comp.type === 'image') {
-            var im = rbImg(comp.img, comp.desc || comp.title || '') || '<div class="rb-img-empty"><i class="fa-solid fa-image" aria-hidden="true"></i></div>';
-            if (comp.imgStyle === 'figure') {
-                return '<div><div class="rb-figure">' + im + '</div>' + (comp.desc ? '<div class="rb-figure-cap" data-f="desc">' + rbEsc(comp.desc) + '</div>' : '') + '</div>';
-            }
-            return '<div><div class="rb-card-img">' + im + '</div>'
-                + (comp.title ? '<div class="rb-card-title" data-f="title">' + rbEsc(comp.title) + '</div>' : '')
-                + (comp.desc ? '<div class="rb-card-desc" data-f="desc">' + rbEsc(comp.desc) + '</div>' : '') + '</div>';
-        }
-        return '';
-    }
-
-    function buildCompEl(comp, isFirst, isLast) {
+    function buildCompEl(comp) {
         var wrap = document.createElement('div');
-        // 伝わるラボのレイアウト部品・画像（エディターと同じ richHtml で描く）
-        if (isRichType(comp.type)) {
-            wrap.innerHTML = richHtml(comp, { first: isFirst, last: isLast });
-            if (comp.type === 'free') {
-                // 自由レイアウトの中のボタンは、ふつうのボタンと同じように押せるものを入れる
-                var fits = comp.items || [];
-                for (var fx = 0; fx < fits.length; fx++) {
-                    if (!fits[fx] || fits[fx].kind !== 'btn' || !fits[fx].comp) continue;
-                    var slot = wrap.querySelector('.rb-fi[data-i="' + fx + '"]');
-                    var bel = buildCompEl(fits[fx].comp, false, false);
-                    if (slot && bel) slot.appendChild(bel);
-                }
-            }
-            if (comp.type === 'footer' && comp.footerStyle === 'band' && isLast) wrap.style.marginTop = 'auto';  // 暗い帯は画面の一番下へ
-            return wrap;
-        }
 
         if (comp.type === 'header') {
             wrap.className = 'comp-header';
@@ -854,7 +359,6 @@
             if (comp.fontSize) wrap.style.fontSize = comp.fontSize + 'px';
             wrap.style.fontWeight = comp.bold !== false ? '700' : '400';
             if (comp.underline) wrap.style.textDecoration = 'underline';
-            if (comp.align === 'center') wrap.style.textAlign = 'center';
             wrap.innerHTML = esc(comp.text || '').replace(/\n/g, '<br>');
 
         } else if (comp.type === 'text') {
@@ -863,22 +367,12 @@
             if (comp.fontSize) wrap.style.fontSize = comp.fontSize + 'px';
             if (comp.bold) wrap.style.fontWeight = '700';
             if (comp.underline) wrap.style.textDecoration = 'underline';
-            if (comp.align === 'center') wrap.style.textAlign = 'center';
             wrap.innerHTML = esc(comp.text || '').replace(/\n/g, '<br>');
 
         } else if (comp.type === 'button') {
             var btn = document.createElement('button');
             btn.className = 'comp-btn';
-            if (comp.icon) {
-                var bi = document.createElement('i');
-                bi.className = 'fa-solid ' + comp.icon;
-                bi.style.marginRight = '8px';
-                bi.setAttribute('aria-hidden', 'true');
-                btn.appendChild(bi);
-            }
-            btn.appendChild(document.createTextNode(comp.text || 'ボタン'));
-            if (comp.sub) { var bsub = document.createElement('span'); bsub.className = 'rb-btn-sub'; bsub.textContent = comp.sub; btn.appendChild(bsub); }
-            if (comp.shape === 'pill') { btn.style.borderRadius = '999px'; btn.style.boxShadow = '0 6px 14px rgba(29,78,216,.25)'; }
+            btn.textContent = comp.text || 'ボタン';
             btn.style.background = colorMap[comp.color] || colorMap.indigo;
             btn.style.color = '#fff';
             (function(c) { btn.onclick = function() { executeAction(c); }; })(comp);
@@ -908,29 +402,7 @@
                 inp.step = '0.1';
                 inp.placeholder = comp.placeholder || '数値を入力';
             }
-            if (comp.label) {
-                var lb = document.createElement('label');
-                lb.className = 'comp-input-label';
-                lb.setAttribute('for', inp.id);
-                lb.textContent = comp.label;
-                wrap.appendChild(lb);
-            } else if (comp.placeholder) {
-                inp.setAttribute('aria-label', comp.placeholder);
-            }
-            var row = document.createElement('div');
-            row.className = 'comp-input-row';
-            row.appendChild(inp);
-            if (comp.unit && comp.inputKey !== 'memo') {
-                var un = document.createElement('span');
-                un.className = 'comp-input-unit';
-                un.textContent = comp.unit;
-                row.appendChild(un);
-            }
-            wrap.appendChild(row);
-
-        } else if (comp.type === 'divider') {
-            if (comp.style === 'space') { wrap.className = 'comp-space'; }
-            else { wrap.innerHTML = '<hr class="comp-divider">'; }
+            wrap.appendChild(inp);
 
         } else if (comp.type === 'memoList') {
             wrap.id = 'memo-list-wrap-' + comp.id;
@@ -946,8 +418,7 @@
             wrap.setAttribute('data-chart-type', comp.chartType || 'bar');
             wrap.setAttribute('data-chart-maxy', comp.chartMaxY != null ? String(comp.chartMaxY) : '');
             wrap.setAttribute('data-value-input-id', comp.valueInputId || '');
-            var cds = dataSourceById(appPages, comp.valueInputId);
-            wrap.innerHTML = buildChartHtml([], rbChartTitle(comp, appPages), comp.chartType || 'bar', null, cds ? cds.color : '', cds ? cds.label + (cds.unit ? '（' + cds.unit + '）' : '') : '')
+            wrap.innerHTML = buildChartHtml([], comp.chartTitle || '', comp.chartType || 'bar', null)
                 + '<div id="chart-records-' + comp.id + '" style="margin-top:10px;"></div>';
 
         } else if (comp.type === 'ai' || comp.type === 'aiAdvice') {
@@ -1012,8 +483,7 @@
             var chartRecords = valueInputId
                 ? records.filter(function(r) { return r.inputId === valueInputId; })
                 : records;
-            var wds = dataSourceById(appPages, valueInputId);
-            wrapEl.innerHTML = buildChartHtml(chartRecords, rbChartTitle({ chartTitle: chartTitle, valueInputId: valueInputId }, appPages), chartType, chartMaxY, wds ? wds.color : '', wds ? wds.label + (wds.unit ? '（' + wds.unit + '）' : '') : '')
+            wrapEl.innerHTML = buildChartHtml(chartRecords, chartTitle, chartType, chartMaxY)
                 + '<div id="chart-records-' + compId + '">' + buildRecordListHtml(chartRecords) + '</div>';
         }
         var memoWraps = document.querySelectorAll('[id^="memo-list-wrap-"]');
@@ -1074,10 +544,18 @@
         return html;
     }
 
-    function buildChartHtml(records, chartTitle, chartType, chartMaxY, color, yLabel) {
-        // グラフはエディターと同じ rbChart で描く（データの色もエディターと同じ）
-        var note = (records && records.length) ? (isPreviewMode ? 'プレビュー' : (currentUserName ? currentUserName + 'さんの記録' : '')) : '';
-        return rbChart(records, { title: chartTitle || 'グラフ', type: chartType || 'bar', maxY: chartMaxY, color: color || '#2563eb', note: note, yLabel: yLabel || '' });
+    function buildChartHtml(records, chartTitle, chartType, chartMaxY) {
+        var title = chartTitle || '記録グラフ';
+        var type  = chartType  || 'bar';
+        var iconClass = type === 'line' ? 'fa-chart-line' : (type === 'pie' ? 'fa-chart-pie' : 'fa-chart-column');
+        if (!records || records.length === 0) {
+            return '<div class="chart-title"><i class="fa-solid ' + iconClass + '"></i> ' + esc(title) + '</div>'
+                + '<div class="chart-empty"><i class="fa-solid ' + iconClass + '" style="font-size:24px;display:block;margin-bottom:8px;color:#c7d2f0;"></i>データを入力すると<br>グラフが表示されます</div>';
+        }
+        var headerHtml = '<div class="chart-title"><i class="fa-solid ' + iconClass + '"></i> ' + esc(title) + (isPreviewMode ? '（プレビュー）' : '（' + esc(currentUserName) + '）') + '</div>';
+        if (type === 'pie') { return headerHtml + buildPieChart(records); }
+        if (type === 'line') { return headerHtml + buildLineChart(records, chartMaxY); }
+        return headerHtml + buildBarChart(records, chartMaxY);
     }
 
     function buildBarChart(records, chartMaxY) {
@@ -1215,49 +693,47 @@
         var page = appPages[currentPageId];
         if (!page) return;
         var comps = page.components || [];
-        var dateVal = todayStr(), memoVal = '', nums = [], i;
-        // この画面の入力欄をまとめて保存する（数字の入力欄ごとに1行。メモは最初の行に入れる）
-        for (i = 0; i < comps.length; i++) {
+        var dateVal = todayStr(), numVal = 0, memoVal = '';
+        var hasValue = false;
+        for (var i = 0; i < comps.length; i++) {
             var c = comps[i];
             if (c.type !== 'input') continue;
+            // valueInputId が指定されている場合はそのフォームのみ数値として読む
             var el = document.getElementById('inp_' + c.id);
             if (!el) continue;
             var val = el.value.trim();
-            if (!val) continue;
-            if (c.inputKey === 'memo') memoVal = memoVal ? memoVal + '　' + val : val;
-            else if (!valueInputId || c.id === valueInputId) nums.push({ id: c.id, value: parseFloat(val) || 0 });
+            if (c.inputKey === 'value') {
+                if (!valueInputId || c.id === valueInputId) {
+                    numVal = parseFloat(val) || 0; hasValue = !!val;
+                }
+            } else if (c.inputKey === 'memo') { memoVal = val; }
         }
-        if (!nums.length && !memoVal) { showNotify('数値またはメモを入力してください。'); return; }
-        if (!nums.length) nums.push({ id: '', value: 0 });
-        var recs = [];
-        for (i = 0; i < nums.length; i++) recs.push({ date: dateVal, value: nums[i].value, memo: i === 0 ? memoVal : '', inputId: nums[i].id });
-        var clearInputs = function() {
-            var inputs = document.querySelectorAll('.comp-input');
-            for (var j = 0; j < inputs.length; j++) inputs[j].value = '';
-        };
+        if (!hasValue && !memoVal) { showNotify('数値またはメモを入力してください。'); return; }
 
         // プレビュー時はインメモリに追加してグラフ再描画
         if (isPreviewMode) {
-            for (i = 0; i < recs.length; i++) previewRecords.push({ rowId: 'p' + Date.now() + '_' + i, date: recs[i].date, value: recs[i].value, memo: recs[i].memo, inputId: recs[i].inputId });
+            previewRecords.push({ rowId: 'p' + Date.now(), date: dateVal, value: numVal, memo: memoVal, inputId: valueInputId || '' });
             renderChartFromRecords(previewRecords.slice());
-            clearInputs();
+            var inputs = document.querySelectorAll('.comp-input');
+            for (var i = 0; i < inputs.length; i++) { inputs[i].value = ''; }
             showNotify('プレビュー：記録をグラフに反映しました（保存はされません）');
             return;
         }
 
         if (typeof google !== 'undefined' && google.script) {
-            var left = recs.length, failed = '';
-            var done = function() {
-                if (failed) showNotify('保存に失敗しました: ' + failed);
-                else { showNotify('記録を保存しました！'); clearInputs(); }
-                loadAndRenderChart();
-            };
-            for (i = 0; i < recs.length; i++) {
-                google.script.run
-                    .withSuccessHandler(function(result) { if (!(result && result.success)) failed = (result && result.error) || 'エラー'; left--; if (left === 0) done(); })
-                    .withFailureHandler(function(err) { failed = (err && err.message) || String(err); left--; if (left === 0) done(); })
-                    .saveUserRecord({ studentNo: studentNo, userName: currentUserName, date: recs[i].date, value: recs[i].value, memo: recs[i].memo, inputId: recs[i].inputId });
-            }
+            google.script.run
+                .withSuccessHandler(function(result) {
+                    if (result && result.success) {
+                        showNotify('記録を保存しました！');
+                        loadAndRenderChart();
+                        var inputs = document.querySelectorAll('.comp-input');
+                        for (var i = 0; i < inputs.length; i++) { inputs[i].value = ''; }
+                    } else {
+                        showNotify('保存に失敗しました: ' + ((result && result.error) || ''));
+                    }
+                })
+                .withFailureHandler(function(err) { showNotify('エラー: ' + (err.message || err)); })
+                .saveUserRecord({ studentNo: studentNo, userName: currentUserName, date: dateVal, value: numVal, memo: memoVal, inputId: valueInputId || '' });
         } else {
             showNotify('GAS環境でのみ保存できます。');
         }
